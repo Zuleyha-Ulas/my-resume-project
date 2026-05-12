@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Özgeçmiş | Gece Teması</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0f172a; 
+            --accent-lacivert: #1e3a8a; /* Kutucuklar için lacivert */
+            --accent-bordo: #7f1d1d; 
+            --text-light: #f1f5f9;
+            --star-color: rgba(255, 255, 255, 0.8);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+       /*arka plan efektlerim*/
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: 
+                radial-gradient(1px 1px at 20px 30px, var(--star-color), rgba(0,0,0,0)),
+                radial-gradient(1px 1px at 40px 70px, #fff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 50px 160px, var(--star-color), rgba(0,0,0,0));
+            background-repeat: repeat;
+            background-size: 200px 200px;
+            animation: stars-move 100s linear infinite;
+            z-index: -1;
+            opacity: 0.5;
+        }
+
+        @keyframes stars-move {
+            from { transform: translateY(0); }
+            to { transform: translateY(-1000px); }
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 20px;
+            position: relative;
+        }
+
+        /*header kısmısı */
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding: 30px;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            background: linear-gradient(to right, #fff, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 5px;
+        }
+
+        .email-text {
+            display: block;
+            font-size: 0.9rem;
+            color: #94a3b8;
+            margin-bottom: 20px;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        .github-btn {
+            display: inline-block;
+            background: transparent;
+            border: 1px solid #3b82f6;
+            color: #3b82f6;
+            padding: 8px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            transition: 0.4s;
+            font-weight: 600;
+        }
+
+        .github-btn:hover {
+            background: #3b82f6;
+            color: white;
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+        }
+
+        /* boxların tasarımı */
+        section {
+            background: rgba(30, 58, 138, 0.4); /* cam efektli */
+            backdrop-filter: blur(10px);
+            border-left: 5px solid var(--accent-bordo); 
+            padding: 30px;
+            border-radius: 0 15px 15px 0;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: 0.3s;
+        }
+
+        section:hover {
+            background: rgba(30, 58, 138, 0.6);
+            transform: scale(1.02);
+        }
+
+        h2 {
+            color: #9e2a2a; /* not: sonradan bu rengi değiştirmek isteyebilirim */
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+            text-transform: uppercase;
+        }
+
+        .skill-badge {
+            background: var(--accent-lacivert);
+            border: 1px solid var(--accent-bordo);
+            color: white;
+            padding: 6px 15px;
+            border-radius: 5px;
+            margin: 5px;
+            display: inline-block;
+            font-size: 0.85rem;
+        }
+
+        .edu-item h3 { color: #cbd5e1; }
+        .date { color: #f87171; font-weight: 600; }
+
+         /* foto galerisi akışı */
+        .slider-container {
+            width: 100%;
+            overflow: hidden;
+            border-radius: 15px;
+            background: rgba(30, 58, 138, 0.3);
+            padding: 20px;
+            text-align: center;
+        }
+
+        .slider {
+            display: flex;
+            animation: slide 15s infinite linear;
+            gap: 20px;
+        }
+
+        .slider img {
+            width: 250px;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 2px solid var(--accent-bordo);
+            flex-shrink: 0;
+        }
+
+        @keyframes slide {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+
+        .slider-title {
+            color: #f87171;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>ZÜLEYHA ULAŞ</h1>
+        <span class="email-text">7zuleyahulaas@gmail.com</span>
+        <a href="https://github.com/Zuleyha-Ulas" target="_blank" class="github-btn">GitHub Profilimi Gör</a>
+    </header>
+
+    <section id="about">
+    <h2>Hakkımda & Vizyon</h2>
+    <p>
+        Karabük Üniversitesi Bilgisayar Mühendisliği 2. sınıf öğrencisi olarak akademik yolculuğumu yüksek bir başarı ortalamasıyla sürdürüyorum. 
+        Sadece teorik bilgiyle yetinmeyip, edindiğim donanımı pratik sahaya dökmek en büyük motivasyonum.
+    </p>
+    <br>
+    <p>
+        Üç yılı aşkın süredir teknoloji atölyelerinde (Deneyap vb.) teknik eğitmenlik yaparak; genç zihinlere programlama, robotik ve havacılık disiplinlerini aşılıyorum. 
+        Aynı zamanda Teknofest takımlarında yazılımcı olarak görev alıyor, karmaşık algoritmaları ve veritabanı yönetim sistemlerini (Oracle/SQL) gerçek hayat projelerine entegre ediyorum.
+    </p>
+    <br>
+    <p>
+        Hedefim; mühendislik etiğinden ödün vermeden, havacılık ve yazılım teknolojilerinin kesişim kümesinde inovatif çözümler üreten bir lider mühendis olmak. 
+        Disiplinli çalışma alışkanlığımı, bitmek bilmeyen merakımla birleştirerek teknoloji ekosistemine değer katmaya kararlıyım.
+    </p>
+</section>
+
+    <section>
+        <h2>Teknik Yetenekler</h2>
+        <div class="skills-container">
+            <span class="skill-badge">JavaScript</span>
+            <span class="skill-badge">C</span>
+            <span class="skill-badge">C#</span>
+            <span class="skill-badge">C++</span>
+            <span class="skill-badge">Python</span>
+            <span class="skill-badge">PHP</span>
+            <span class="skill-badge">Oracle SQL</span>
+            <span class="skill-badge">Robotik</span>
+        </div>
+    </section>
+
+    <section>
+        <h2>Deneyim</h2>
+        <div class="edu-item">
+            <h3>Teknik Eğitmen</h3>
+            <p class="date">Deneyap Teknoloji Atölyelerinde Eğitmenlik (3 yıl)</p>
+            <p>Programlama, robotik ve havacılık atölyelerinde eğitmenlik süreci.</p>
+            <br>
+            <h3>Bürkütsat Yazılım EKip Üyesi</h3>
+            <p class="date">Teknofest Model Uydu Yarışması</p>
+            <p>Model Uydu ekibi olarak finale kaldığımız uydunun arayüz ve uçuş yazılımı süreci</p>
+            <br>
+            <h3>Freelancer Debugger</h3>
+            <p class="date">Masaüstü Uygulamalarda Debugger</p>
+            <p>C, C#, C++, JS ile hazırlanan projelerde debugger olarak düzenleme ve raporlama süreci</p>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2 class="slider-title">Çalışmalarımdan Kareler</h2>
+        <div class="slider-container">
+            <div class="slider">
+                <!-- foto eklemelerine ve isim düzenlemelerine dikkat et -->
+                <img src="proje1.jpeg" alt="Proje 1">
+                <img src="proje2.jpeg" alt="Proje 2">
+                <img src="proje3.jpeg" alt="Proje 3">
+                <img src="proje4.jpeg" alt="Proje 3">
+                <img src="proje5.jpeg" alt="Proje 3">
+                <img src="proje1.jpeg" alt="Proje 1 (Döngü)">
+                <img src="proje2.jpeg" alt="Proje 2 (Döngü)">
+                <img src="proje3.jpeg" alt="Proje 2 (Döngü)">
+                <img src="proje4.jpeg" alt="Proje 2 (Döngü)">
+
+            </div>
+        </div>
+    </section>
+
+</div>
+
+</body>
+</html>
